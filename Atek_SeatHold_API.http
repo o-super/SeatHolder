@@ -1,0 +1,46 @@
+@Atek_SeatHold_HostAddress = http://localhost:5144
+
+### Create hold
+POST {{Atek_SeatHold_HostAddress}}/holds
+Content-Type: application/json
+
+{
+  "seatId": "A12",
+  "heldBy": "Olivier",
+  "durationMinutes": 10
+}
+
+### Get hold
+# Replace the id below with the id returned by the POST request.
+GET {{Atek_SeatHold_HostAddress}}/holds/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+### Create conflicting hold
+POST {{Atek_SeatHold_HostAddress}}/holds
+Content-Type: application/json
+
+{
+  "seatId": "A12",
+  "heldBy": "Another User",
+  "durationMinutes": 10
+}
+
+### Invalid hold, missing seatId
+POST {{Atek_SeatHold_HostAddress}}/holds
+Content-Type: application/json
+
+{
+  "seatId": "",
+  "heldBy": "Olivier",
+  "durationMinutes": 10
+}
+
+### Invalid hold, duration must be greater than zero
+POST {{Atek_SeatHold_HostAddress}}/holds
+Content-Type: application/json
+
+{
+  "seatId": "B4",
+  "heldBy": "Olivier",
+  "durationMinutes": 0
+}
